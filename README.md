@@ -1,26 +1,24 @@
-# CSGIMC-RRT* simulation results
+# CSGIMC-RRT* simulation data
 
-The four terrain maps each have 100 runs per planner or variant. The data cover CSGIMC-RRT*, four baseline planners and three ablations, for a total of 3,200 runs.
+Data for the table *Mean Results over 100 Runs on Each Terrain Map* and Figs. 8–10 in *CSGIMC-RRT\*: Convex-Set-Guided Informed Mixture Sampling for RRT\*-Connect in Unstructured Environments*.
 
-| Map | Summary | Individual runs | Convergence at 10 ms intervals |
+| Terrain | Mean results | Individual runs | Convergence curves |
 | --- | --- | --- | --- |
-| 1 | [Means](Map_1.csv) | [800 runs](Map_1_runs.csv) | [Curves](Map_1_curves.csv) |
-| 2 | [Means](Map_2.csv) | [800 runs](Map_2_runs.csv) | [Curves](Map_2_curves.csv) |
-| 3 | [Means](Map_3.csv) | [800 runs](Map_3_runs.csv) | [Curves](Map_3_curves.csv) |
-| 4 | [Means](Map_4.csv) | [800 runs](Map_4_runs.csv) | [Curves](Map_4_curves.csv) |
+| Map 1 | [Table](Map_1.csv) | [Runs](Map_1_runs.csv) | [Curves](Map_1_curves.csv) |
+| Map 2 | [Table](Map_2.csv) | [Runs](Map_2_runs.csv) | [Curves](Map_2_curves.csv) |
+| Map 3 | [Table](Map_3.csv) | [Runs](Map_3_runs.csv) | [Curves](Map_3_curves.csv) |
+| Map 4 | [Table](Map_4.csv) | [Runs](Map_4_runs.csv) | [Curves](Map_4_curves.csv) |
 
-## Measurements
+Each planner or ablation variant was run 100 times per map with a 3,000 ms planning budget. Times are in milliseconds and 3D path lengths are in metres.
 
-Each run is identified by map, algorithm and random seed. Path lengths follow the vehicle centre in 3D. Times are measured in milliseconds on the recorded run clock, with no reset at the first solution.
+## Mean results and Fig. 8
 
-| Run column | Summary column | Definition |
-| --- | --- | --- |
-| `initial_path_length_m` | `mean_initial_m` | Length at the first feasible solution, before any subsequent simplification |
-| `first_solution_time_ms` | `mean_first_ms` | Timestamp of the first feasible solution relative to the logged run start |
-| `best_path_length_m` | `mean_final_m` | Shortest accepted path by 3,000 ms, before any separate output processing |
+The tables report mean initial path length, mean time to first solution and mean final path length for the five planners. The means are rounded to two decimal places.
 
-The summaries report arithmetic means rounded to two decimal places. The 60 entries for the full planner and four baselines match the manuscript table. The ablation means were calculated from the individual runs. Each ablation changes one feature of CSGIMC-RRT* as indicated by its row label.
+In each runs file, group rows by `algorithm` and `run`. Each group starts with the first feasible path and records subsequent improvements in time order. The first row gives the two observations used in Fig. 8, `best_length_m` and `time_ms`. For CSGIMC-RRT*, time to first solution includes construction of the initial convex cover. The last row gives the shortest path length within the planning budget.
 
-## Convergence
+## Figs. 9 and 10
 
-At each time point, a run contributes its shortest accepted path so far. Until the first feasible solution, its length is treated as positive infinity. A blank `best_length_median_m` means the median across all 100 runs is still infinite. The `solved_pct` column gives the percentage of runs with a feasible path by that time. Its value at 3,000 ms equals `success_pct` in the summary.
+Fig. 9 compares the five planners. Fig. 10 compares CSGIMC-RRT* with the three ablation variants. Run numbers identify trials within each map and algorithm.
+
+The curves files give the median and the 25th and 75th percentiles of the best path length across 100 runs. At each time, use the most recent observation in each run and treat the length as positive infinity before the first solution. Plot the median as a step function and shade the interval from `q1_m` to `q3_m`. The median starts when finite. Blank quartile fields mark times before both edges of the band are finite.
