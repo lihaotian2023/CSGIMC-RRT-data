@@ -4,7 +4,12 @@
 
 ## Real robot experiments (Fig. 12)
 
-The [real robot experiments](real_robot_experiments/) folder contains velocity commands for [Experiment 1](real_robot_experiments/Experiment_1_commands.csv) and [Experiment 2](real_robot_experiments/Experiment_2_commands.csv), along with [all 30 planning runs from Experiment 2](real_robot_experiments/Experiment_2_planning.csv). The planner used a limit of 3,000 iterations per run in both environments.
+The [real robot experiments](real_robot_experiments/) include 30 global planning runs and one recorded robot traversal per environment. CSGIMC-RRT* was limited to 3,000 iterations per planning run.
+
+| Experiment | Planning time and path length | TEB velocity commands |
+| --- | --- | --- |
+| 1 · Narrow concrete road | [30 runs](real_robot_experiments/Experiment_1_planning.csv) | [Fig. 12(a)](real_robot_experiments/Experiment_1_commands.csv) |
+| 2 · Gullies and an unpaved slope | [30 runs](real_robot_experiments/Experiment_2_planning.csv) | [Fig. 12(b)](real_robot_experiments/Experiment_2_commands.csv) |
 
 ## Simulations (Table 2 and Figs. 8–10)
 
