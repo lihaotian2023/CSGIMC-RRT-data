@@ -4,7 +4,7 @@
 
 ## Real robot experiments (Fig. 12)
 
-The [real robot experiments](real_robot_experiments/) include 30 global planning runs and one recorded robot traversal per environment. CSGIMC-RRT* was limited to 3,000 iterations per planning run.
+The [real robot data](real_robot_experiments/) include 30 global planning runs and the velocity commands from one traversal in each environment. CSGIMC-RRT* was limited to 3,000 iterations per planning run.
 
 | Experiment | Planning time and path length | TEB velocity commands |
 | --- | --- | --- |
@@ -24,12 +24,12 @@ Each planner or ablation variant was run 100 times per map with a 3,000 ms plann
 
 ### Mean results and Fig. 8
 
-The tables report mean initial path length, mean time to first solution and mean final path length for the five planners. The means are rounded to two decimal places.
+For each of the five planners, Table 2 reports the mean initial path length, mean time to first solution and mean final path length. The values are rounded to two decimal places.
 
-In each runs file, group rows by `algorithm` and `run`. Each group starts with the first feasible path and records subsequent improvements in time order. The first row gives the two observations used in Fig. 8, `best_length_m` and `time_ms`. For CSGIMC-RRT*, time to first solution includes construction of the initial convex cover. The last row gives the shortest path length within the planning budget.
+Group the records by `algorithm` and `run` within each map. For the five planners in Fig. 8, the first row of each run gives the initial path length (`best_length_m`) and time to first solution (`time_ms`). For CSGIMC-RRT*, this time includes construction of the initial convex cover. The last row gives the best path length at the planning deadline.
 
 ### Figs. 9 and 10
 
-Fig. 9 compares the five planners. Fig. 10 compares CSGIMC-RRT* with the three ablation variants. Run numbers identify trials within each map and algorithm.
+Fig. 9 compares the five planners. Fig. 10 compares CSGIMC-RRT* with the three ablation variants. Each run records the first solution and subsequent improvements.
 
-The curves files give the median and the 25th and 75th percentiles of the best path length across 100 runs. At each time, use the most recent observation in each run and treat the length as positive infinity before the first solution. Plot the median as a step function and shade the interval from `q1_m` to `q3_m`. The median starts when finite. Blank quartile fields mark times before both edges of the band are finite.
+The curves report the median and the 25th and 75th percentiles of the best path length over 100 runs. At each time, use the most recent path length in each run. Until a run finds a feasible path, its length is positive infinity. The median is shown once finite. The band between `q1_m` and `q3_m` is shown once both quartiles are finite.
