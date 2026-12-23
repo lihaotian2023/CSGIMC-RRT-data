@@ -1,6 +1,12 @@
-# CSGIMC-RRT* simulation data
+# CSGIMC-RRT* simulation and real robot data
 
-Data for the table *Mean Results over 100 Runs on Each Terrain Map* and Figs. 8–10 in *CSGIMC-RRT\*: Convex-Set-Guided Informed Mixture Sampling for RRT\*-Connect in Unstructured Environments*.
+*CSGIMC-RRT\*: Convex-Set-Guided Informed Mixture Sampling for RRT\*-Connect in Unstructured Environments*.
+
+## Real robot experiments (Fig. 12)
+
+The [real robot experiments](real_robot_experiments/) folder contains velocity commands for [Experiment 1](real_robot_experiments/Experiment_1_commands.csv) and [Experiment 2](real_robot_experiments/Experiment_2_commands.csv), along with [20 of the 30 planning runs from Experiment 2](real_robot_experiments/Experiment_2_planning.csv). The planner used a limit of 3,000 iterations per run in both environments.
+
+## Simulations (Table 2 and Figs. 8–10)
 
 | Terrain | Mean results | Individual runs | Convergence curves |
 | --- | --- | --- | --- |
@@ -11,13 +17,13 @@ Data for the table *Mean Results over 100 Runs on Each Terrain Map* and Figs. 8�
 
 Each planner or ablation variant was run 100 times per map with a 3,000 ms planning budget. Times are in milliseconds and 3D path lengths are in metres.
 
-## Mean results and Fig. 8
+### Mean results and Fig. 8
 
 The tables report mean initial path length, mean time to first solution and mean final path length for the five planners. The means are rounded to two decimal places.
 
 In each runs file, group rows by `algorithm` and `run`. Each group starts with the first feasible path and records subsequent improvements in time order. The first row gives the two observations used in Fig. 8, `best_length_m` and `time_ms`. For CSGIMC-RRT*, time to first solution includes construction of the initial convex cover. The last row gives the shortest path length within the planning budget.
 
-## Figs. 9 and 10
+### Figs. 9 and 10
 
 Fig. 9 compares the five planners. Fig. 10 compares CSGIMC-RRT* with the three ablation variants. Run numbers identify trials within each map and algorithm.
 
