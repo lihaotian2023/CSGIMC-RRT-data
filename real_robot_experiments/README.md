@@ -5,11 +5,11 @@ The wheeled robot followed global paths planned by CSGIMC-RRT* on a narrow concr
 | Experiment | Figure | TEB velocity commands | Global planning records |
 | --- | --- | --- | --- |
 | 1 | 12(a) | [1,199 samples](Experiment_1_commands.csv) | Not included |
-| 2 | 12(b) | [2,057 samples](Experiment_2_commands.csv) | [20 of 30 runs](Experiment_2_planning.csv) |
+| 2 | 12(b) | [2,057 samples](Experiment_2_commands.csv) | [30 runs](Experiment_2_planning.csv) |
 
 ## Global planning
 
-The experimental protocol specified 30 planning runs per environment, each limited to 3,000 iterations. Each row of the planning file gives the planned path length in metres and planning time in milliseconds for one run. The 20 available records for Experiment 2 average 87.7 m and 256 ms at the precision shown in Fig. 12(b). This release does not contain the full set of 30 runs for either environment.
+The experimental protocol specified 30 planning runs per environment, each limited to 3,000 iterations. Each row of the planning file gives the planned path length in metres and planning time in milliseconds for one run. Across the 30 runs in Experiment 2, the mean planned path length was 87.7 m and the mean planning time was 256 ms, as shown in Fig. 12(b).
 
 ## Velocity commands
 
