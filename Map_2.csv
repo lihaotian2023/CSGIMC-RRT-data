@@ -4,6 +4,6 @@ map,algorithm,group,runs,success_pct,mean_initial_m,mean_first_ms,mean_final_m
 2,Informed RRT*,baseline,100,100,24.85,14.84,22.92
 2,CDRT-RRT*,baseline,100,100,23.29,384.25,22.98
 2,AORRTC,baseline,100,100,24.41,5.98,22.98
-2,No initial sector bias,ablation,100,100,,,
-2,No terrain-guided sampling after first solution,ablation,100,100,,,
-2,Fixed step size,ablation,100,100,,,
+2,No initial sector bias,ablation,100,100,24.45,7.35,22.91
+2,No terrain-guided sampling after first solution,ablation,100,100,24.93,7.34,22.91
+2,Fixed step size,ablation,100,100,23.41,6.76,22.91
